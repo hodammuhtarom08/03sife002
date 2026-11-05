@@ -17,7 +17,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->string('teknologi')->nullable();
             $table->string('image')->nullable();
-            $table->string('status')->default('selesai');
+            $table->enum('status', ['active', 'inactive', 'completed'])->default('inactive');
             $table->timestamps();
         });
     }

@@ -6,10 +6,9 @@ use Illuminate\Http\Request;
 
 class MahasiswaController extends Controller
 {
-    //
     public function index()
     {
-        $mahasiswa = [
+        $mahasiswa = (object) [
             'nim' => '251011700023',
             'nama' => 'Hodam Muhtarom',
             'prodi' => 'Sistem Informasi',
@@ -18,6 +17,6 @@ class MahasiswaController extends Controller
             'status' => 'Aktif',
         ];
 
-        return view ('page.profile', compact('mahasiswa'));
+        return view('page.profile', compact('mahasiswa'));
     }
 }

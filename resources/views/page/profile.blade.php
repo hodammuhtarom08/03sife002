@@ -1,66 +1,34 @@
 @extends('layouts.app')
 
-@section('title', 'Profile')
+@section('title', 'Document')
 
 @section('content')
-
-<div class="container flex-grow-1">
-
-    <div class="row justify-content-center">
-
-        <div class="col-md-6">
-
-            <div class="card shadow-sm mt-3">
-
-                <div class="card-header bg-white text-center py-4">
-
-                    <div class="d-flex justify-content-center mb-3">
-
-                        <img
-                            src="{{ asset('images/foto.jpg') }}"
-                            alt="Foto Mahasiswa"
-                            style="width: 120px; height: 120px; object-fit: cover;"
-                            class="rounded-circle img-thumbnail shadow-sm"
-                        >
-
-                    </div>
-
-                    <h5 class="card-title mb-0">
-                        Profile Mahasiswa
-                    </h5>
-
-                </div>
-
-                <div class="card-body text-center">
-
-                    <p>
-                        <strong>Nama:</strong>
-                        {{ $mahasiswa['nama'] }}
-                    </p>
-
-                    <p>
-                        <strong>NIM:</strong>
-                        {{ $mahasiswa['nim'] }}
-                    </p>
-
-                    <p>
-                        <strong>Jurusan:</strong>
-                        {{ $mahasiswa['prodi'] }}
-                    </p>
-
-                    <p>
-                        <strong>Email:</strong>
-                        {{ $mahasiswa['kampus'] }}
-                    </p>
-
-                </div>
-
+<div class="container flex-grow-1 d-flex justify-content-center align-items-center py-4">
+    <div class="card shadow-sm border-0 w-100" style="max-width: 480px; border-radius: 4px; overflow: hidden;">
+        <!-- Card Header: Biru dengan Foto & Badge Aktif -->
+        <div class="card-header bg-primary text-center pt-4 pb-3 border-0">
+            <div class="d-flex justify-content-center mb-2">
+                <img
+                    src="{{ asset('images/foto.jpg') }}"
+                    alt="Foto Profil"
+                    style="width: 130px; height: 130px; object-fit: contain; background-color: #ffffff;"
+                >
             </div>
-
+            <div>
+                <span class="badge bg-success px-3 py-1" style="font-size: 0.75rem; font-weight: 500;">
+                    {{ $mahasiswa->status ?? 'Aktif' }}
+                </span>
+            </div>
         </div>
 
+        <div class="card-body p-4 bg-white text-dark" style="font-size: 1rem; line-height: 1.8;">
+            <p class="mb-2"><strong>Nama :</strong>{{ $mahasiswa->nama }}</p>
+            <p class="mb-2"><strong>NIM :</strong>{{ $mahasiswa->nim }}</p>
+            <p class="mb-2"><strong>Program Studi :</strong>{{ $mahasiswa->prodi }}</p>
+            <p class="mb-2"><strong>Kampus :</strong>{{ $mahasiswa->kampus }}</p>
+            <p class="mb-2"><strong>Email :</strong>{{ $mahasiswa->email }}</p>
+            <p class="mb-0"><strong>Status :</strong>{{ $mahasiswa->status }}</p>
+        </div>
     </div>
-
 </div>
-
 @endsection
