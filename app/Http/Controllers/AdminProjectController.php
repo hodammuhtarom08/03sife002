@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class AdminProjectController extends Controller
@@ -86,5 +87,12 @@ class AdminProjectController extends Controller
         $project->delete();
 
         return redirect()->route('project.index')->with('success', 'Project deleted successfully.');
+    }
+
+    public function cetakPdf()
+    {
+        $projects = Project::all();
+        $pdf = Pdf::loadView('admin.projects.pdf', compact('projects'));
+        return $pdf->stream('projects.pdf');
     }
 }

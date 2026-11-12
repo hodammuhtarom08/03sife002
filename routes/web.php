@@ -39,5 +39,7 @@ Route::prefix('admin')->middleware('auth:admin')->group(function () {
         return view('admin.home');
     })->name('admin.dashboard');
 
+    Route::get('/project/pdf', [AdminProjectController::class, 'cetakPdf'])->name('project.pdf');
+
     Route::resource('project', AdminProjectController::class)->except(['show']);
 });

@@ -40,14 +40,25 @@
         width: 130px;
         text-align: center;
     }
+    #table_project {
+    border-collapse: collapse;
+    }
+    #table_project th,
+    #table_project td {
+        border: 1px solid #dee2e6 !important;
+    }
 </style>
 <div class="main-content">
     <div class="container py-4">
         <div class="container-fluid">
             <div class="d-flex justify-content-between mb-3 py-3">
-                <h3>Data Projects</h3>
+            <h3>Data Projects</h3>    
+            <header class="justify-content-end">
                 <a href="{{ route('project.create') }}" class="btn btn-primary">Tambah Project</a>
-            </div>
+                <a href="{{ route('project.pdf') }}" class="btn btn-danger" target="_blank">Cetak PDF</a>
+            </header>
+                
+          </div>      
         </div>
         @if (session('success'))
             <div class="alert alert-success">
