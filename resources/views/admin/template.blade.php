@@ -8,6 +8,9 @@
     <title>@yield('title', 'Admin Web Profil')</title>
 
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+    <script>
+        const API_TOKEN = "{{ session('api_token') }}";
+    </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <style>
