@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminProjectController;
+use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Auth\AdminAuthController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProjectController;
@@ -40,6 +41,8 @@ Route::prefix('admin')->middleware('auth:admin')->group(function () {
     })->name('admin.dashboard');
 
     Route::get('/project/pdf', [AdminProjectController::class, 'cetakPdf'])->name('project.pdf');
-
+    Route::get('/project/pdf/{id}', [AdminProjectController::class, 'cetakByid'])->name('project.pdf.byid');
     Route::resource('project', AdminProjectController::class)->except(['show']);
+    Route::get('/project/{id}/delete', [AdminProjectController::class, 'destroy'])->name('project.delete');
+    Route::get('/users', [UserController::class, 'index'])->name('admin.users.index');
 });

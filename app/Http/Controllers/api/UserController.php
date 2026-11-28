@@ -10,6 +10,11 @@ class UserController extends Controller
 {
     public function index()
     {
+        return view('admin.users');
+    }
+
+        public function getData()
+    {
         $users = User::all();
 
         return response()->json([
@@ -61,35 +66,36 @@ class UserController extends Controller
 
     public function update(Request $request, string $id)
     {
-        try {
-            $user = User::findOrFail($id);
-
-            $validatedData = $request->validate([
-                'name' => 'sometimes|required|string|max:255',
-                'email' => 'sometimes|required|string|email|max:255|unique:users,email,'.$user->id,
-                'password' => 'sometimes|required|string|min:6',
-                'phone' => 'nullable|string',
-                'address' => 'nullable|string',
-                'role' => 'nullable|string',
-            ]);
-
-            if (isset($validatedData['password'])) {
-                $validatedData['password'] = bcrypt($validatedData['password']);
-            }
-
-            $user->update($validatedData);
-
-            return response()->json([
-                'success' => true,
-                'message' => 'User berhasil diperbarui',
-                'data'    => $user,
-            ], 200);
-        } catch (\Exception $e) {
+        $user = User::find($id);
+        if (! $user) {
             return response()->json([
                 'success' => false,
                 'message' => 'User tidak ditemukan',
             ], 404);
         }
+
+        $validatedData = $request->validate([
+            'name' => 'sometimes|required|string|max:255',
+            'email' => 'sometimes|required|string|email|max:255|unique:users,email,'.$user->id,
+            'password' => 'nullable|string|min:6',
+            'phone' => 'nullable|string',
+            'address' => 'nullable|string',
+            'role' => 'nullable|string',
+        ]);
+
+        if ($request->filled('password')) {
+            $validatedData['password'] = bcrypt($validatedData['password']);
+        } else {
+            unset($validatedData['password']);
+        }
+
+        $user->update($validatedData);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'User berhasil diperbarui',
+            'data'    => $user,
+        ], 200);
     }
 
     public function destroy(string $id)

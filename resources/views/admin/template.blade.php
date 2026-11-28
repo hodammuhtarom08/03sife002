@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
     <script>
         const API_TOKEN = "{{ session('api_token') }}";
+        console.log("API Token:", API_TOKEN); // Log the API token to the console
     </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -78,7 +79,7 @@
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle fw-semibold" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        {{ Auth::user()->username }}
+                        {{ Auth::user()->name }}
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
                         <li class="dropdown-item-text text-muted">
@@ -100,6 +101,7 @@
         <h5 class="text-center text-white py-3">Admin Menu</h5>
         <a href="{{ route('admin.dashboard') }}">Dashboard</a>
         <a href="{{ route('project.index') }}">Data Project</a>
+        <a href="{{ route('admin.users.index') }}">Data User</a>
     </div>
 
     <div class="content p-3 d-flex-column">

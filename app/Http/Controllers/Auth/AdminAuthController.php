@@ -25,7 +25,10 @@ class AdminAuthController extends Controller
 
         if (Auth::guard('admin')->attempt($credentials)) {
             $request->session()->regenerate();
-
+            $user = Auth::guard('admin')->user();
+            $user->tokens()->delete(); // Delete existing tokens
+            $token = $user->createToken('auth_token')->plainTextToken;
+            session(['api_token' => $token]); // Store the token in the session
             return redirect()->intended(route('admin.dashboard'));
         }
 
@@ -36,12 +39,26 @@ class AdminAuthController extends Controller
 
     public function logout(Request $request)
     {
+        if ($admin = Auth::guard('admin')->user()) {
+            $admin->tokens()->delete();
+        }
+
         Auth::guard('admin')->logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
         return redirect()->route('admin.login');
+    }
+
+    public function logoutApi(Request $request)
+    {
+        $request->user()->currentAccessToken()?->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Logout berhasil.',
+        ]);
     }
 
     public function register(Request $request)
