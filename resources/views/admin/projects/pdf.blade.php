@@ -23,8 +23,8 @@
                 <tr>
                     <td style="text-align: center;">{{ $loop->iteration }}</td>
                     <td style="text-align: center;">
-                        @if ($project->image && file_exists(public_path('images/' . $project->image)))
-                            <img src="{{ public_path('images/' . $project->image) }}" alt="{{ $project->title }}" style="max-width: 100px; max-height: 100px;">
+                        @if (!empty($project->pdf_image))
+                            <img src="{{ $project->pdf_image }}" alt="{{ $project->title }}" style="max-width: 100px; max-height: 100px;">
                         @else
                             <span style="color: #999;">No Image</span>
                         @endif

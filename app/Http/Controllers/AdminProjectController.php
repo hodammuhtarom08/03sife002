@@ -127,9 +127,57 @@ class AdminProjectController extends Controller
         return redirect()->route('project.index')->with('success', 'Project deleted successfully.');
     }
 
+    private function toPdfImageDataUri(string $filename): ?string
+    {
+        $path = public_path('images/' . $filename);
+        if (!is_file($path)) {
+            return null;
+        }
+
+        $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+
+        if (in_array($ext, ['png', 'jpg', 'jpeg', 'gif'], true)) {
+            $mime = $ext === 'jpg' ? 'jpeg' : $ext;
+            return 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($path));
+        }
+
+        if ($ext === 'webp' && function_exists('imagecreatefromwebp')) {
+            $img = @imagecreatefromwebp($path);
+            if ($img) {
+                ob_start();
+                imagepng($img);
+                $data = ob_get_clean();
+                imagedestroy($img);
+                return 'data:image/png;base64,' . base64_encode($data);
+            }
+        }
+
+        if ($ext === 'avif' && function_exists('imagecreatefromavif')) {
+            $img = @imagecreatefromavif($path);
+            if ($img) {
+                ob_start();
+                imagepng($img);
+                $data = ob_get_clean();
+                imagedestroy($img);
+                return 'data:image/png;base64,' . base64_encode($data);
+            }
+        }
+
+        $fallback = public_path('images/logo.png');
+        if (is_file($fallback)) {
+            return 'data:image/png;base64,' . base64_encode(file_get_contents($fallback));
+        }
+
+        return null;
+    }
+
     public function cetakPdf()
     {
-        $projects = Project::all();
+        $projects = Project::all()->transform(function ($project) {
+            $filename = $this->resolveProjectImage($project);
+            $project->pdf_image = $this->toPdfImageDataUri($filename);
+            return $project;
+        });
         $pdf = Pdf::loadView('admin.projects.pdf', compact('projects'));
         return $pdf->stream('projects.pdf');
     }
