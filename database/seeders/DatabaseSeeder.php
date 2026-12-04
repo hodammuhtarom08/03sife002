@@ -22,8 +22,10 @@ class DatabaseSeeder extends Seeder
          'password' => bcrypt('password'), 
         ]);
 
-         //$this->call([
-         //   ProjectSeeder::class,
-       // ]);
+        $this->call([
+            AdminSeeder::class,
+            ProjectSeeder::class,
+            CompanyContentSeeder::class,
+        ]);
     }
 }

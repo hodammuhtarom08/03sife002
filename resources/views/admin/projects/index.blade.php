@@ -85,7 +85,7 @@
                             <td>{{ $loop->iteration }}</td>
                             <td>
                                 @if ($project->image && file_exists(public_path('images/' . $project->image)))
-                                    <img src="{{ asset('images/' . $project->image) }}" alt="{{ $project->title }}" class="img-thumbnail" style="width: 90px; height: 70px; object-fit: cover;">
+                                    <img src="{{ asset('images/' . rawurlencode($project->image)) }}" alt="{{ $project->title }}" class="img-thumbnail" style="width: 90px; height: 70px; object-fit: cover;">
                                 @else
                                     <div class="d-flex align-items-center justify-content-center bg-light text-secondary" style="width: 90px; height: 70px; font-size: 0.8rem;">
                                         No Image

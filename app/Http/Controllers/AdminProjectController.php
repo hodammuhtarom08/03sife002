@@ -8,9 +8,47 @@ use Illuminate\Http\Request;
 
 class AdminProjectController extends Controller
 {
+    private function resolveProjectImage($project): string
+    {
+        $imagesDir = public_path('images');
+        $files = is_dir($imagesDir) ? array_values(array_diff(scandir($imagesDir), ['.', '..'])) : [];
+
+        $raw = trim((string) ($project->image ?? ''));
+        $raw = str_replace('\\', '/', $raw);
+        $raw = preg_replace('#^(public/)?(images/)?#i', '', $raw);
+
+        if ($raw !== '' && is_file($imagesDir . DIRECTORY_SEPARATOR . $raw)) {
+            return $raw;
+        }
+
+        $rawStem = mb_strtolower(pathinfo($raw, PATHINFO_FILENAME));
+        $titleLower = mb_strtolower(trim((string) ($project->title ?? '')));
+
+        foreach ($files as $file) {
+            $fileLower = mb_strtolower($file);
+            $fileStem = mb_strtolower(pathinfo($file, PATHINFO_FILENAME));
+
+            if ($raw !== '' && ($fileLower === mb_strtolower($raw) || $fileStem === $rawStem)) {
+                return $file;
+            }
+        }
+
+        foreach ($files as $file) {
+            $fileStem = mb_strtolower(pathinfo($file, PATHINFO_FILENAME));
+            if ($titleLower !== '' && ($fileStem === $titleLower || str_contains($titleLower, $fileStem) || str_contains($fileStem, $titleLower))) {
+                return $file;
+            }
+        }
+
+        return 'logo.png';
+    }
+
     public function index()
     {
-        $projects = Project::latest()->get();
+        $projects = Project::latest()->get()->transform(function ($project) {
+            $project->image = $this->resolveProjectImage($project);
+            return $project;
+        });
         return view('admin.projects.index', compact('projects'));
     }
 

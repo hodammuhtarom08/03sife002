@@ -1,5 +1,10 @@
 <?php
 
+use App\Http\Controllers\AdminArticleController;
+use App\Http\Controllers\AdminCompanyProfileController;
+use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AdminGalleryController;
+use App\Http\Controllers\AdminProductController;
 use App\Http\Controllers\AdminProjectController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Auth\AdminAuthController;
@@ -36,13 +41,22 @@ Route::post('/admin/login', [AdminAuthController::class, 'login'])->name('admin.
 Route::post('/admin/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
 
 Route::prefix('admin')->middleware('auth:admin')->group(function () {
-    Route::get('/', function () {
-        return view('admin.home');
-    })->name('admin.dashboard');
+    Route::get('/', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
 
     Route::get('/project/pdf', [AdminProjectController::class, 'cetakPdf'])->name('project.pdf');
     Route::get('/project/pdf/{id}', [AdminProjectController::class, 'cetakByid'])->name('project.pdf.byid');
     Route::resource('project', AdminProjectController::class)->except(['show']);
     Route::get('/project/{id}/delete', [AdminProjectController::class, 'destroy'])->name('project.delete');
+
+    Route::get('/articles/pdf', [AdminArticleController::class, 'cetakPdf'])->name('articles.pdf');
+    Route::resource('articles', AdminArticleController::class)->except(['show']);
+
+    Route::resource('company-profile', AdminCompanyProfileController::class)->except(['show']);
+
+    Route::get('/products/pdf', [AdminProductController::class, 'cetakPdf'])->name('products.pdf');
+    Route::resource('products', AdminProductController::class)->except(['show']);
+
+    Route::resource('galleries', AdminGalleryController::class)->except(['show']);
+
     Route::get('/users', [UserController::class, 'index'])->name('admin.users.index');
 });

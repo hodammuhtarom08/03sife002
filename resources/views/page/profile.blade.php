@@ -9,7 +9,7 @@
         <div class="card-header bg-primary text-center pt-4 pb-3 border-0">
             <div class="d-flex justify-content-center mb-2">
                 <img
-                    src="{{ asset('images/foto.jpg') }}"
+                    src="{{ asset('images/' . rawurlencode('pass foto.jpeg')) }}"
                     alt="Foto Profil"
                     style="width: 130px; height: 130px; object-fit: contain; background-color: #ffffff;"
                 >

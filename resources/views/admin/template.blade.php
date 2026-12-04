@@ -100,6 +100,10 @@
     <div class="sidebar shadow-sm">
         <h5 class="text-center text-white py-3">Admin Menu</h5>
         <a href="{{ route('admin.dashboard') }}">Dashboard</a>
+        <a href="{{ route('company-profile.index') }}">Profil Perusahaan</a>
+        <a href="{{ route('articles.index') }}">Artikel / Berita</a>
+        <a href="{{ route('products.index') }}">Produk / Layanan</a>
+        <a href="{{ route('galleries.index') }}">Galeri</a>
         <a href="{{ route('project.index') }}">Data Project</a>
         <a href="{{ route('admin.users.index') }}">Data User</a>
     </div>

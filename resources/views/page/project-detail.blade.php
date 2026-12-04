@@ -14,7 +14,7 @@
         <div class="row g-0">
             <div class="col-md-7">
                  <img
-                    src="{{ asset('images/' . $project->image) }}"
+                    src="{{ asset('images/' . rawurlencode($project->image)) }}"
                     class="img-fluid w-100 h-100"
                     style="min-height: 350px; max-height: 480px; object-fit: cover;"
                     alt="{{ $project->title }}"

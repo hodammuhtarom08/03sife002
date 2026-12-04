@@ -9,12 +9,29 @@
         <p class="text-secondary mb-4" style="font-size: 1.05rem;">Daftar project yang pernah dikerjakan oleh mahasiswa</p>
     </div>
 
+    <div class="row justify-content-center mb-4">
+        <div class="col-md-10 col-lg-8">
+            <form action="{{ route('project') }}" method="GET">
+                <div class="input-group shadow-sm">
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Cari berdasarkan Title, Description dan Teknologi"
+                        value="{{ request('search') }}"
+                    >
+                    <button class="btn btn-primary px-4" type="submit">Cari</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <div class="row g-4 justify-content-center">
         @forelse ($projects as $project)
             <div class="col-md-4">
                 <div class="card h-100 border-0 shadow-sm" style="border-radius: 8px; overflow: hidden; background-color: #ffffff;">
                     <img
-                        src="{{ asset('images/' . $project->image) }}"
+                        src="{{ asset('images/' . rawurlencode($project->image)) }}"
                         class="card-img-top"
                         alt="{{ $project->title }}"
                         style="height: 220px; object-fit: cover;"
@@ -46,6 +63,10 @@
                 </div>
             </div>
         @endforelse
+    </div>
+
+    <div class="mt-4">
+        {{ $projects->links() }}
     </div>
 </div>
 @endsection
