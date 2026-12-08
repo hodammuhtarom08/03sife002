@@ -11,7 +11,8 @@
                 <img
                     src="{{ asset('images/' . rawurlencode('pass foto.jpeg')) }}"
                     alt="Foto Profil"
-                    style="width: 130px; height: 130px; object-fit: contain; background-color: #ffffff;"
+                    class="rounded-circle shadow-sm"
+                    style="width: 130px; height: 130px; object-fit: cover; border-radius: 50%; border: 3px solid #ffffff; background-color: #ffffff;"
                 >
             </div>
             <div>
